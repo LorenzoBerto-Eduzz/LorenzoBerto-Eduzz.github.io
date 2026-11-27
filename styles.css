@@ -1,0 +1,104 @@
+:root {
+  --text: #0d1b2a;
+  --muted: #4f6378;
+  --card: rgba(255, 255, 255, 0.88);
+  --border: rgba(14, 43, 65, 0.12);
+  --shadow: 0 24px 45px -24px rgba(9, 38, 58, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  background: linear-gradient(165deg, #f4f9ff 0%, #edf4fb 38%, #f7fbf4 100%);
+  color: var(--text);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow-a {
+  width: 340px;
+  height: 340px;
+  left: -80px;
+  top: -60px;
+  background: #8dd9e4;
+}
+
+.bg-glow-b {
+  width: 400px;
+  height: 400px;
+  right: -120px;
+  bottom: -120px;
+  background: #b6e8c3;
+}
+
+.container {
+  width: min(1660px, calc(100vw - 9.2rem));
+  margin-left: 4.6rem;
+  padding: 3.35rem 0 4.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero { margin-left: 0.46rem; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.7rem);
+  line-height: 1.02;
+}
+
+.byline {
+  margin: 0.92rem 0 0 0.3rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.18;
+}
+
+.byline-prefix { margin-right: 0.28rem; }
+
+.content-section { margin: 2.5rem 0 0 0.46rem; }
+.content-section h2 { margin: 0 0 1rem; font-family: "Space Grotesk", sans-serif; }
+.content-section p { max-width: 70ch; line-height: 1.5; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.project-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-card-body { padding: 1rem 1.15rem 1.2rem; }
+.project-card h3 { margin: 0; font-family: "Space Grotesk", sans-serif; }
+.project-card p { color: var(--muted); }
+.project-card a { color: #0a7f8f; }
+
+@media (max-width: 680px) {
+  .container {
+    width: calc(100vw - 3.2rem);
+    margin-left: 1.6rem;
+    padding: 2.35rem 0 3.1rem;
+  }
+  .hero, .content-section { margin-left: 0; }
+  .byline { margin-left: 0.12rem; }
+}
